@@ -154,6 +154,16 @@ button { font: inherit; color: inherit; }
         <input type="radio" name="fam" id="fam-3" value="3"><label for="fam-3" data-t="fam3"></label>
       </div>
     </fieldset>
+    <fieldset>
+      <legend data-t="qAge"></legend>
+      <div class="choices">
+        <input type="radio" name="age" id="age-1" value="1"><label for="age-1" data-t="age1"></label>
+        <input type="radio" name="age" id="age-2" value="2"><label for="age-2" data-t="age2"></label>
+        <input type="radio" name="age" id="age-3" value="3"><label for="age-3" data-t="age3"></label>
+        <input type="radio" name="age" id="age-4" value="4"><label for="age-4" data-t="age4"></label>
+        <input type="radio" name="age" id="age-5" value="5"><label for="age-5" data-t="age5"></label>
+      </div>
+    </fieldset>
     <button class="btn btn-primary" id="start" disabled data-t="start"></button>
     <p class="hint" id="start-hint"></p>
   </section>
@@ -212,7 +222,8 @@ button { font: inherit; color: inherit; }
       promise: "Hi! I know you might be worried I'm using you for some evil data reasons, but I pinky promise this data isn't being used for anything nefarious :) It's just for our project!",
       qDevice: 'What are you listening on?', devH: 'Headphones', devP: 'Phone speaker', devL: 'Laptop or other speakers',
       qFam: 'How much Arabic music do you listen to?', fam0: 'Rarely', fam1: 'Sometimes', fam2: 'A lot', fam3: 'I play it',
-      start: 'Start listening', startHint: 'Answer both questions to start.',
+      qAge: 'How old are you?', age1: 'Under 18', age2: '18–24', age3: '25–34', age4: '35–49', age5: '50 or older',
+      start: 'Start listening', startHint: 'Answer the three questions to start.',
       count: 'Pair {n} of {total}', instruction: 'Play both, then pick the one that sounds better.',
       clipA: 'Clip A', clipB: 'Clip B', play: 'Play clip {k}', pause: 'Pause clip {k}',
       heard: 'Listened', loadError: 'Could not load. Tap to retry.', tapAgain: 'Tap again to play',
@@ -222,7 +233,7 @@ button { font: inherit; color: inherit; }
       saved: 'Your answers have been saved. You can close this page now.',
       failed: "We couldn't reach the server, so your answers aren't saved yet. Check your internet connection and tap Try again.",
       retry: 'Try again',
-      footer: 'This is part of a student project at AUB on restoring early Arab music recordings with machine learning. Your answers are anonymous: we only keep your votes and your two answers at the start.'
+      footer: 'This is part of a student project at AUB on restoring early Arab music recordings with machine learning. Your answers are anonymous: we only keep your votes and your three answers at the start.'
     },
     ar: {
       title: 'أيّ تسجيل يبدو أفضل؟',
@@ -233,7 +244,8 @@ button { font: inherit; color: inherit; }
       promise: 'مرحباً! أعرف أنك قد تخاف أن أستعمل بياناتك لأغراض شريرة، لكنني أعدك وعد الخنصر أن هذه البيانات لن تُستخدم لأي غرض سيئ :) هي لمشروعنا فقط!',
       qDevice: 'على ماذا تستمع؟', devH: 'سماعات', devP: 'مكبّر صوت الهاتف', devL: 'حاسوب أو مكبّرات أخرى',
       qFam: 'كم تستمع إلى الموسيقى العربية؟', fam0: 'نادراً', fam1: 'أحياناً', fam2: 'كثيراً', fam3: 'أعزفها',
-      start: 'ابدأ الاستماع', startHint: 'أجب عن السؤالين للبدء.',
+      qAge: 'كم عمرك؟', age1: 'أقل من 18', age2: '18–24', age3: '25–34', age4: '35–49', age5: '50 أو أكثر',
+      start: 'ابدأ الاستماع', startHint: 'أجب عن الأسئلة الثلاثة للبدء.',
       count: 'المقارنة {n} من {total}', instruction: 'شغّل المقطعين، ثم اختر الأفضل.',
       clipA: 'المقطع أ', clipB: 'المقطع ب', play: 'تشغيل المقطع {k}', pause: 'إيقاف المقطع {k}',
       heard: 'تم الاستماع', loadError: 'تعذّر التحميل. اضغط لإعادة المحاولة.', tapAgain: 'اضغط مجدداً للتشغيل',
@@ -243,7 +255,7 @@ button { font: inherit; color: inherit; }
       saved: 'تم حفظ إجاباتك. يمكنك إغلاق هذه الصفحة الآن.',
       failed: 'تعذّر الاتصال بالخادم، لذلك لم تُحفظ إجاباتك بعد. تحقّق من اتصالك بالإنترنت ثم اضغط «حاول مجدداً».',
       retry: 'حاول مجدداً',
-      footer: 'هذا جزء من مشروع طلابي في الجامعة الأميركية في بيروت حول ترميم تسجيلات الموسيقى العربية القديمة باستخدام تعلّم الآلة. إجاباتك مجهولة الهوية: نحتفظ فقط بتصويتاتك وإجابتيك عن السؤالين في البداية.'
+      footer: 'هذا جزء من مشروع طلابي في الجامعة الأميركية في بيروت حول ترميم تسجيلات الموسيقى العربية القديمة باستخدام تعلّم الآلة. إجاباتك مجهولة الهوية: نحتفظ فقط بتصويتاتك وإجاباتك عن الأسئلة الثلاثة في البداية.'
     }
   };
   const LETTER = { en: { a: 'A', b: 'B' }, ar: { a: 'أ', b: 'ب' } };
@@ -299,12 +311,12 @@ button { font: inherit; color: inherit; }
   // ---------- welcome ----------
   const pick = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : null; };
   function updateStart() {
-    const ok = pick('device') && pick('fam');
+    const ok = pick('device') && pick('fam') && pick('age');
     $('start').disabled = !ok; $('start-hint').textContent = ok ? '' : t('startHint');
   }
   document.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', updateStart));
   $('start').addEventListener('click', () => {
-    state = { id: newId(), device: pick('device'), fam: pick('fam'), plan: makePlan(), answers: [], pending: [], sent: false };
+    state = { id: newId(), device: pick('device'), fam: pick('fam'), age: pick('age'), plan: makePlan(), answers: [], pending: [], sent: false };
     save(); showTrial();
   });
 
@@ -360,7 +372,7 @@ button { font: inherit; color: inherit; }
   }
   function send(event, votes) {
     return fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ listener: state.id, device: state.device, fam: state.fam, event, votes }) });
+      body: JSON.stringify({ listener: state.id, device: state.device, fam: state.fam, age: state.age || '', event, votes }) });
   }
   function flush() {
     if (!state.pending.length) return;
