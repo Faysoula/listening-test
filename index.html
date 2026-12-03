@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Record Sounds Better?</title>
+<meta name="description" content="A short listening test for a student project on restoring old Arabic records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* One narrow column, one task per screen, thumb-sized controls. Palette after shellac labels: ink, paper, a deep teal accent. */
+:root {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --ink: #1d2422;
+  --muted: #5f6b68;
+  --line: #dde2e0;
+  --accent: #1f6b64;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3efed;
+  --font-en: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
+  --radius: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141917; --surface: #1c2321; --ink: #e8eceb; --muted: #9aa6a3; --line: #2d3734;
+    --accent: #5fb3a9; --accent-ink: #0f1513; --accent-soft: #20302d; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-en); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: max(16px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+html[lang="ar"] body { font-family: var(--font-ar); font-size: 17px; line-height: 1.65; }
+main { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 1.6rem; line-height: 1.25; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+/* language switch */
+.lang { display: flex; justify-content: flex-end; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 3px; gap: 2px; }
+.lang-switch button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer;
+  color: var(--muted); font-weight: 500; }
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.lang-switch .ar-label { font-family: var(--font-ar); }
+
+/* welcome */
+.disc { width: 56px; height: 56px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle, var(--bg) 0 7%, var(--accent) 8% 30%, var(--ink) 31% 100%); }
+.intro-head { display: flex; gap: 14px; align-items: center; }
+.other-title { color: var(--muted); font-size: 1rem; }
+html[dir="ltr"] .other-title { text-align: left; }
+html[dir="rtl"] .other-title { text-align: right; }
+.other-title[lang="ar"] { font-family: var(--font-ar); }
+.other-title[lang="en"] { font-family: var(--font-en); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 500; }
+.promise { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 16px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+legend { font-weight: 500; padding: 0; margin-bottom: 8px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices input { position: absolute; opacity: 0; pointer-events: none; }
+.choices label { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+.choices input:checked + label { border-color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+.choices input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* buttons */
+button { font: inherit; color: inherit; }
+.btn { width: 100%; min-height: 52px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
+  font-weight: 600; font-size: 1rem; cursor: pointer; padding: 12px 16px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:focus-visible, .link:focus-visible, .play:focus-visible, .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; padding: 8px; align-self: center; font-size: 0.95rem; }
+.link:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* trial */
+.count { font-variant-numeric: tabular-nums; font-weight: 500; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.25s; }
+.clips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.clip { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+  display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.clip.playing { border-color: var(--accent); }
+.clip-name { font-weight: 600; font-size: 1.05rem; }
+.play { width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink);
+  cursor: pointer; display: grid; place-items: center; }
+.play svg { width: 28px; height: 28px; fill: currentColor; }
+.prog { width: 100%; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.prog > span { display: block; height: 100%; width: 0; background: var(--accent); }
+.heard { font-size: 0.85rem; color: var(--muted); min-height: 1.3em; text-align: center; }
+.votes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hint { text-align: center; color: var(--muted); font-size: 0.9rem; min-height: 1.4em; }
+.note { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 16px; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang">
+    <div class="lang-switch" role="group" aria-label="Language / اللغة">
+      <button type="button" id="lang-en" lang="en">English</button>
+      <button type="button" id="lang-ar" lang="ar" class="ar-label">العربية</button>
+    </div>
+  </div>
+
+  <!-- Welcome -->
+  <section id="welcome" class="stack">
+    <div class="intro-head">
+      <div class="disc" aria-hidden="true"></div>
+      <div>
+        <h1 data-t="title"></h1>
+        <p class="other-title" id="other-title"></p>
+      </div>
+    </div>
+    <p data-t="intro1"></p>
+    <p data-t="intro2"></p>
+    <dl class="facts">
+      <dt data-t="pairsLabel"></dt><dd id="fact-pairs"></dd>
+      <dt data-t="timeLabel"></dt><dd data-t="timeValue"></dd>
+      <dt data-t="tipLabel"></dt><dd data-t="tipValue"></dd>
+    </dl>
+    <p class="promise" data-t="promise"></p>
+    <fieldset>
+      <legend data-t="qDevice"></legend>
+      <div class="choices">
+        <input type="radio" name="device" id="dev-h" value="h"><label for="dev-h" data-t="devH"></label>
+        <input type="radio" name="device" id="dev-p" value="p"><label for="dev-p" data-t="devP"></label>
+        <input type="radio" name="device" id="dev-l" value="l"><label for="dev-l" data-t="devL"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-t="qFam"></legend>
+      <div class="choices">
+        <input type="radio" name="fam" id="fam-0" value="0"><label for="fam-0" data-t="fam0"></label>
+        <input type="radio" name="fam" id="fam-1" value="1"><label for="fam-1" data-t="fam1"></label>
+        <input type="radio" name="fam" id="fam-2" value="2"><label for="fam-2" data-t="fam2"></label>
+        <input type="radio" name="fam" id="fam-3" value="3"><label for="fam-3" data-t="fam3"></label>
+      </div>
+    </fieldset>
+    <button class="btn btn-primary" id="start" disabled data-t="start"></button>
+    <p class="hint" id="start-hint"></p>
+  </section>
+
+  <!-- Trial -->
+  <section id="trial" class="stack" hidden>
+    <span class="count" id="count"></span>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <h2 data-t="instruction"></h2>
+    <div class="clips">
+      <div class="clip" id="clip-a">
+        <span class="clip-name" data-t="clipA"></span>
+        <button class="play" id="play-a"></button>
+        <div class="prog" aria-hidden="true"><span id="prog-a"></span></div>
+        <span class="heard" id="heard-a"></span>
+      </div>
+      <div class="clip" id="clip-b">
+        <span class="clip-name" data-t="clipB"></span>
+        <button class="play" id="play-b"></button>
+        <div class="prog" aria-hidden="true"><span id="prog-b"></span></div>
+        <span class="heard" id="heard-b"></span>
+      </div>
+    </div>
+    <div class="votes">
+      <button class="btn btn-primary" id="vote-a" disabled data-t="voteA"></button>
+      <button class="btn btn-primary" id="vote-b" disabled data-t="voteB"></button>
+    </div>
+    <p class="hint" id="vote-hint"></p>
+    <button class="link" id="vote-s" disabled data-t="voteSame"></button>
+  </section>
+
+  <!-- Done -->
+  <section id="done" class="stack" hidden>
+    <h1 data-t="thanks"></h1>
+    <p id="save-status" class="note"></p>
+    <button class="btn btn-primary" id="retry" hidden data-t="retry"></button>
+    <p class="muted small" data-t="footer"></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const RECORDS = {"r01":["r01_34gbk.mp3","r01_4e3dr.mp3","r01_4kmjz.mp3","r01_8wy6u.mp3","r01_j67as.mp3"],"r02":["r02_3ywm9.mp3","r02_h9qrs.mp3","r02_rg5e5.mp3","r02_vdbqb.mp3","r02_vus94.mp3"],"r03":["r03_6gzns.mp3","r03_74wqs.mp3","r03_adf9y.mp3","r03_es9r4.mp3","r03_jsnh9.mp3"],"r04":["r04_aw4xe.mp3","r04_bzrch.mp3","r04_s85yw.mp3","r04_tj86f.mp3","r04_tzsw6.mp3"],"r05":["r05_bxpvm.mp3","r05_gen4p.mp3","r05_nu9pv.mp3","r05_qvqwt.mp3","r05_ynwvd.mp3"],"r06":["r06_6cxte.mp3","r06_axaks.mp3","r06_cp98g.mp3","r06_nhbp4.mp3","r06_x8euq.mp3"],"r07":["r07_55r8v.mp3","r07_78uje.mp3","r07_9wvub.mp3","r07_ubfn6.mp3","r07_uf27h.mp3"],"r08":["r08_n3a7d.mp3","r08_n9pgh.mp3","r08_q2baz.mp3","r08_r2trk.mp3","r08_zb96u.mp3"],"r09":["r09_p8dxz.mp3","r09_qctq6.mp3","r09_t2379.mp3","r09_y5n7t.mp3","r09_ymbvj.mp3"],"r10":["r10_38scz.mp3","r10_9a5ws.mp3","r10_e5p54.mp3","r10_ep7ka.mp3","r10_u224w.mp3"],"r11":["r11_gqg9e.mp3","r11_hhfg7.mp3","r11_k85u9.mp3","r11_mejc8.mp3","r11_ndfpm.mp3"],"r12":["r12_22uv4.mp3","r12_q86np.mp3","r12_qftt8.mp3","r12_s8t66.mp3","r12_z7cch.mp3"],"r13":["r13_2h33y.mp3","r13_79kmw.mp3","r13_pzgfb.mp3","r13_rgk74.mp3","r13_xkzew.mp3"],"r14":["r14_2rhwp.mp3","r14_5vd2v.mp3","r14_7rfvr.mp3","r14_wcfzb.mp3","r14_xnkd8.mp3"],"r15":["r15_46z5d.mp3","r15_66t47.mp3","r15_77y3z.mp3","r15_kbfaq.mp3","r15_ypa2y.mp3"],"r16":["r16_8f9uh.mp3","r16_ajhyh.mp3","r16_bkvdf.mp3","r16_dycar.mp3","r16_ku85t.mp3"],"r17":["r17_865ab.mp3","r17_nbh3r.mp3","r17_um5ke.mp3","r17_vhf2u.mp3","r17_w4qxg.mp3"],"r18":["r18_26sgv.mp3","r18_3ke42.mp3","r18_dkwd3.mp3","r18_kkx5q.mp3","r18_unwjv.mp3"],"r19":["r19_3crxb.mp3","r19_5r6ef.mp3","r19_masxx.mp3","r19_nmczk.mp3","r19_w74y3.mp3"],"r20":["r20_6nfh6.mp3","r20_gfuw8.mp3","r20_r9xvd.mp3","r20_vn5ef.mp3","r20_xy4tn.mp3"]};
+  const KEYS = Object.keys(RECORDS);            // one comparison per record
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0x1L0gurhddQDMrZMQH83plaPXIa0CdDJ2KOaPTsa5ymsncUWO5cKFsdOowiDNUm4qg/exec';
+  const STORE = 'listening-test-v2', LANG_STORE = 'listening-test-lang';
+  const $ = id => document.getElementById(id);
+
+  const T = {
+    en: {
+      title: 'Which record sounds better?',
+      intro1: 'These clips come from old Arabic 78 rpm records, made between the 1920s and the 1950s. Each record has been cleaned up in several different ways.',
+      intro2: "You'll hear two versions of the same 10 seconds at a time. Pick the one that sounds better to you. There are no right answers.",
+      pairsLabel: 'Pairs', timeLabel: 'Time', timeValue: 'About 10 minutes',
+      tipLabel: 'Tip', tipValue: 'Headphones help, but a phone speaker is fine',
+      promise: "Hi! I know you might be worried I'm using you for some evil data reasons, but I pinky promise this data isn't being used for anything nefarious :) It's just for our project!",
+      qDevice: 'What are you listening on?', devH: 'Headphones', devP: 'Phone speaker', devL: 'Laptop or other speakers',
+      qFam: 'How much Arabic music do you listen to?', fam0: 'Rarely', fam1: 'Sometimes', fam2: 'A lot', fam3: 'I play it',
+      start: 'Start listening', startHint: 'Answer both questions to start.',
+      count: 'Pair {n} of {total}', instruction: 'Play both, then pick the one that sounds better.',
+      clipA: 'Clip A', clipB: 'Clip B', play: 'Play clip {k}', pause: 'Pause clip {k}',
+      heard: 'Listened', loadError: 'Could not load. Tap to retry.', tapAgain: 'Tap again to play',
+      voteA: 'A is better', voteB: 'B is better', voteSame: 'They sound the same to me',
+      hintBoth: 'Play both clips to vote.', hintOther: 'Now play the other clip.',
+      thanks: 'Thank you!', saving: 'Saving your answers…',
+      saved: 'Your answers have been saved. You can close this page now.',
+      failed: "We couldn't reach the server, so your answers aren't saved yet. Check your internet connection and tap Try again.",
+      retry: 'Try again',
+      footer: 'This is part of a student project at AUB on restoring early Arab music recordings with machine learning. Your answers are anonymous: we only keep your votes and your two answers at the start.'
+    },
+    ar: {
+      title: 'أيّ تسجيل يبدو أفضل؟',
+      intro1: 'هذه المقاطع مأخوذة من أسطوانات عربية قديمة بسرعة 78 دورة، سُجّلت بين العشرينيات والخمسينيات من القرن الماضي. نُظّفت كل أسطوانة من التشويش بعدّة طرق مختلفة.',
+      intro2: 'ستسمع في كل مرة نسختين من الثواني العشر نفسها. اختر النسخة التي تبدو لك أفضل. لا توجد إجابات صحيحة أو خاطئة.',
+      pairsLabel: 'المقارنات', timeLabel: 'المدة', timeValue: 'حوالي 10 دقائق',
+      tipLabel: 'نصيحة', tipValue: 'السماعات أفضل، لكن مكبّر صوت الهاتف يفي بالغرض',
+      promise: 'مرحباً! أعرف أنك قد تخاف أن أستعمل بياناتك لأغراض شريرة، لكنني أعدك وعد الخنصر أن هذه البيانات لن تُستخدم لأي غرض سيئ :) هي لمشروعنا فقط!',
+      qDevice: 'على ماذا تستمع؟', devH: 'سماعات', devP: 'مكبّر صوت الهاتف', devL: 'حاسوب أو مكبّرات أخرى',
+      qFam: 'كم تستمع إلى الموسيقى العربية؟', fam0: 'نادراً', fam1: 'أحياناً', fam2: 'كثيراً', fam3: 'أعزفها',
+      start: 'ابدأ الاستماع', startHint: 'أجب عن السؤالين للبدء.',
+      count: 'المقارنة {n} من {total}', instruction: 'شغّل المقطعين، ثم اختر الأفضل.',
+      clipA: 'المقطع أ', clipB: 'المقطع ب', play: 'تشغيل المقطع {k}', pause: 'إيقاف المقطع {k}',
+      heard: 'تم الاستماع', loadError: 'تعذّر التحميل. اضغط لإعادة المحاولة.', tapAgain: 'اضغط مجدداً للتشغيل',
+      voteA: 'أ أفضل', voteB: 'ب أفضل', voteSame: 'يبدوان متشابهين بالنسبة لي',
+      hintBoth: 'شغّل المقطعين لتتمكن من التصويت.', hintOther: 'الآن شغّل المقطع الآخر.',
+      thanks: 'شكراً لك!', saving: 'جارٍ حفظ إجاباتك…',
+      saved: 'تم حفظ إجاباتك. يمكنك إغلاق هذه الصفحة الآن.',
+      failed: 'تعذّر الاتصال بالخادم، لذلك لم تُحفظ إجاباتك بعد. تحقّق من اتصالك بالإنترنت ثم اضغط «حاول مجدداً».',
+      retry: 'حاول مجدداً',
+      footer: 'هذا جزء من مشروع طلابي في الجامعة الأميركية في بيروت حول ترميم تسجيلات الموسيقى العربية القديمة باستخدام تعلّم الآلة. إجاباتك مجهولة الهوية: نحتفظ فقط بتصويتاتك وإجابتيك عن السؤالين في البداية.'
+    }
+  };
+  const LETTER = { en: { a: 'A', b: 'B' }, ar: { a: 'أ', b: 'ب' } };
+  let lang = 'en';
+  const t = (key, vars = {}) => T[lang][key].replace(/\{(\w+)\}/g, (_, v) => vars[v]);
+
+  const PLAY = '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const rand = n => Math.floor(Math.random() * n);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const newId = () => { const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    try { return Array.from(crypto.getRandomValues(new Uint8Array(6)), b => c[b % 36]).join(''); }
+    catch (e) { let s = ''; for (let i = 0; i < 6; i++) s += c[rand(36)]; return s; } };
+
+  // Every record once, in random order. Each of the 10 possible pairs of its 5 versions is used equally often
+  // across a listener's 20 comparisons, and which clip is A or B is random.
+  function makePlan() {
+    const combos = [];
+    for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) combos.push([i, j]);
+    let pool = [];
+    while (pool.length < KEYS.length) pool = pool.concat(shuffle(combos.slice()));
+    pool = shuffle(pool.slice(0, KEYS.length));
+    return shuffle(KEYS.map((_, r) => r)).map((r, k) => {
+      const [i, j] = pool[k];
+      return Math.random() < 0.5 ? { r, a: i, b: j } : { r, a: j, b: i };
+    });
+  }
+
+  let state = null;
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; } };
+
+  // ---------- language ----------
+  let doneStatus = 'saving';
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = T[lang].title;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    const other = lang === 'en' ? 'ar' : 'en';
+    $('other-title').textContent = T[other].title; $('other-title').lang = other; $('other-title').dir = other === 'ar' ? 'rtl' : 'ltr';
+    $('fact-pairs').textContent = KEYS.length;
+    $('lang-en').setAttribute('aria-pressed', lang === 'en'); $('lang-ar').setAttribute('aria-pressed', lang === 'ar');
+    updateStart();
+    if (state && !$('trial').hidden) renderTrialText();
+    ['a', 'b'].forEach(k => setPlaying(k, !audio[k].paused));
+    if (!$('done').hidden) $('save-status').textContent = t(doneStatus);
+  }
+  function setLang(l) { lang = l; try { localStorage.setItem(LANG_STORE, l); } catch (e) {} applyLang(); }
+  $('lang-en').addEventListener('click', () => setLang('en'));
+  $('lang-ar').addEventListener('click', () => setLang('ar'));
+
+  // ---------- welcome ----------
+  const pick = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : null; };
+  function updateStart() {
+    const ok = pick('device') && pick('fam');
+    $('start').disabled = !ok; $('start-hint').textContent = ok ? '' : t('startHint');
+  }
+  document.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('change', updateStart));
+  $('start').addEventListener('click', () => {
+    state = { id: newId(), device: pick('device'), fam: pick('fam'), plan: makePlan(), answers: [], pending: [], sent: false };
+    save(); showTrial();
+  });
+
+  // ---------- trial ----------
+  const audio = { a: new Audio(), b: new Audio() };
+  let heard = { a: false, b: false }, heardNote = { a: '', b: '' };
+  function setPlaying(k, on) {
+    $('play-' + k).innerHTML = on ? PAUSE : PLAY;
+    $('play-' + k).setAttribute('aria-label', t(on ? 'pause' : 'play', { k: LETTER[lang][k] }));
+    $('clip-' + k).classList.toggle('playing', on);
+  }
+  ['a', 'b'].forEach(k => {
+    const el = audio[k]; el.preload = 'auto';
+    el.addEventListener('play', () => { audio[k === 'a' ? 'b' : 'a'].pause(); setPlaying(k, true); });
+    el.addEventListener('pause', () => setPlaying(k, false));
+    el.addEventListener('ended', () => { setPlaying(k, false); $('prog-' + k).style.width = '0%'; });
+    el.addEventListener('timeupdate', () => {
+      if (el.duration) $('prog-' + k).style.width = (100 * el.currentTime / el.duration) + '%';
+      if (!heard[k] && el.currentTime >= 2) { heard[k] = true; heardNote[k] = 'heard'; renderTrialText(); }
+    });
+    el.addEventListener('error', () => { heardNote[k] = 'loadError'; renderTrialText(); });
+    $('play-' + k).addEventListener('click', () => {
+      if (el.paused) { const p = el.play(); if (p) p.catch(() => { heardNote[k] = 'tapAgain'; renderTrialText(); }); }
+      else el.pause();
+    });
+  });
+  function renderTrialText() {
+    const n = state.answers.length;
+    $('count').textContent = t('count', { n: Math.min(n + 1, state.plan.length), total: state.plan.length });
+    ['a', 'b'].forEach(k => { $('heard-' + k).textContent = heardNote[k] ? t(heardNote[k]) : ''; });
+    const ok = heard.a && heard.b;
+    ['vote-a', 'vote-b', 'vote-s'].forEach(id => $(id).disabled = !ok);
+    $('vote-hint').textContent = ok ? '' : t(heard.a || heard.b ? 'hintOther' : 'hintBoth');
+  }
+  function showTrial() {
+    const n = state.answers.length, total = state.plan.length;
+    if (n >= total) return showDone();
+    const tr = state.plan[n], files = RECORDS[KEYS[tr.r]];
+    $('welcome').hidden = true; $('done').hidden = true; $('trial').hidden = false;
+    $('bar').style.width = (100 * n / total) + '%';
+    ['a', 'b'].forEach(k => {
+      audio[k].pause(); audio[k].src = 'clips/' + files[tr[k]]; audio[k].load();
+      $('prog-' + k).style.width = '0%'; setPlaying(k, false);
+    });
+    heard = { a: false, b: false }; heardNote = { a: '', b: '' };
+    renderTrialText(); window.scrollTo(0, 0);
+  }
+
+  // Votes go to the Google Sheet as they happen; anything that fails is kept and sent again with the next vote.
+  function voteRecord(i) {
+    const tr = state.plan[i], files = RECORDS[KEYS[tr.r]];
+    return { pair: i + 1, record: tr.r + 1, a: files[tr.a], b: files[tr.b], choice: state.answers[i] };
+  }
+  function send(event, votes) {
+    return fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ listener: state.id, device: state.device, fam: state.fam, event, votes }) });
+  }
+  function flush() {
+    if (!state.pending.length) return;
+    const batch = state.pending.slice(0, 20);
+    send('vote', batch).then(() => { state.pending = state.pending.filter(v => !batch.includes(v)); save(); }, () => {});
+  }
+  function vote(choice) {
+    audio.a.pause(); audio.b.pause();
+    state.answers.push(choice); state.pending.push(voteRecord(state.answers.length - 1));
+    save(); flush(); showTrial();
+  }
+  $('vote-a').addEventListener('click', () => vote('a'));
+  $('vote-b').addEventListener('click', () => vote('b'));
+  $('vote-s').addEventListener('click', () => vote('s'));
+
+  // ---------- done ----------
+  function setStatus(key) { doneStatus = key; $('save-status').textContent = t(key); }
+  function sendAll() {
+    setStatus('saving'); $('retry').hidden = true;
+    send('done', state.plan.map((_, i) => voteRecord(i))).then(() => {
+      state.sent = true; state.pending = []; save(); setStatus('saved');
+    }, () => { setStatus('failed'); $('retry').hidden = false; });
+  }
+  function showDone() {
+    $('welcome').hidden = true; $('trial').hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
+    if (state.sent) setStatus('saved'); else sendAll();
+  }
+  $('retry').addEventListener('click', sendAll);
+
+  // ---------- start ----------
+  let saved = null; try { saved = localStorage.getItem(LANG_STORE); } catch (e) {}
+  lang = saved === 'ar' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+  applyLang();
+  const prev = load();
+  if (prev && Array.isArray(prev.plan) && prev.plan.length === KEYS.length && Array.isArray(prev.answers)) {
+    state = prev; state.pending = state.pending || []; flush(); showTrial();
+  }
+})();
+</script>
+</body>
+</html>
